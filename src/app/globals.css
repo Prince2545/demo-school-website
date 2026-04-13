@@ -1,26 +1,404 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* --------------------------------------------------------------------------
+   Design system — Meridian Academy (tokens + typography + primitives)
+   Mobile-first; use utilities mapped from @theme for consistency.
+   -------------------------------------------------------------------------- */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Palette */
+  --color-navy-950: #0b1220;
+  --color-navy-900: #111b2e;
+  --color-navy-800: #1a2744;
+  --color-royal-700: #1d4ed8;
+  --color-royal-600: #2563eb;
+  --color-royal-500: #3b82f6;
+  --color-teal-700: #0f766e;
+  --color-teal-600: #0d9488;
+  --color-teal-500: #14b8a6;
+  --color-gold-500: #c9a227;
+  --color-gold-400: #d4af37;
+  --color-gold-300: #e3c969;
+  --color-gray-50: #f4f6f8;
+  --color-gray-100: #eef1f5;
+  --color-gray-200: #e2e8f0;
+  --color-gray-500: #64748b;
+  --color-gray-700: #334155;
+  --color-white: #ffffff;
+
+  /* Semantic surfaces & borders (utility: bg-surface-page, border-border, …) */
+  --color-surface-page: var(--color-gray-50);
+  --color-surface-elevated: var(--color-white);
+  --color-surface-inverse: var(--color-navy-950);
+  --color-border: var(--color-gray-200);
+  --color-border-strong: rgb(11 18 32 / 0.12);
+  --color-border-inverse: rgb(255 255 255 / 0.12);
+
+  /* Spacing scale (4/8px rhythm) */
+  --spacing-gutter: 1rem;
+  --spacing-gutter-sm: 1.5rem;
+  --spacing-gutter-lg: 2rem;
+  --spacing-section-y: 4rem;
+  --spacing-section-y-lg: 6rem;
+  --spacing-stack-sm: 0.75rem;
+  --spacing-stack-md: 1rem;
+  --spacing-stack-lg: 1.5rem;
+  --spacing-stack-xl: 2.5rem;
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --radius-card: var(--radius-2xl);
+  --radius-button: var(--radius-lg);
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgb(11 18 32 / 0.05);
+  --shadow-card:
+    0 1px 2px rgb(11 18 32 / 0.06), 0 4px 16px rgb(11 18 32 / 0.04);
+  --shadow-card-hover:
+    0 4px 12px rgb(11 18 32 / 0.08), 0 12px 28px rgb(11 18 32 / 0.05);
+  --shadow-header: 0 1px 0 rgb(11 18 32 / 0.08), 0 8px 24px rgb(11 18 32 / 0.04);
+
+  /* Typography — fluid display (mobile-first) */
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --text-display: clamp(2.25rem, 5vw + 1rem, 3.5rem);
+  --text-display-sm: clamp(2rem, 4vw + 1rem, 3rem);
+  --text-title: clamp(1.75rem, 2.5vw + 1rem, 2.25rem);
+  --text-subtitle: clamp(1.0625rem, 0.6vw + 1rem, 1.25rem);
+  --text-body: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-label: 0.6875rem;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-relaxed: 1.65;
+  --tracking-label: 0.2em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --ring-focus: var(--color-teal-500);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-gray-50);
+  color: var(--color-navy-950);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Skip link — above header (z-9999) but must not intercept taps while visually hidden */
+.skip-link {
+  position: absolute;
+  left: var(--spacing-gutter);
+  top: var(--spacing-gutter);
+  z-index: 10000;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-navy-950);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: var(--text-body);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  pointer-events: auto;
+  transform: translateY(0);
+  outline: 3px solid var(--ring-focus);
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring-focus);
+  outline-offset: 2px;
+}
+
+/* Decorative motion layers: transforms must not intercept taps over the nav. */
+.hero-entrance .hero-entrance__media-parallax,
+.hero-entrance .hero-entrance__media-inner,
+.scroll-image-ambient,
+.scroll-heading-ambient-hero,
+.scroll-heading-ambient {
+  pointer-events: none;
+}
+
+/* Prose measure */
+.prose-width {
+  max-width: 65ch;
+}
+
+/* --------------------------------------------------------------------------
+   Component-level typography (single source; use in SectionHeader + Hero)
+   -------------------------------------------------------------------------- */
+@layer components {
+  .ds-eyebrow {
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    line-height: var(--leading-snug);
+  }
+
+  .ds-eyebrow--on-dark {
+    color: var(--color-gold-400);
+  }
+
+  .ds-eyebrow--default {
+    color: var(--color-gold-500);
+  }
+
+  .ds-heading-hero {
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+  }
+
+  .ds-heading-section {
+    font-family: var(--font-serif);
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    letter-spacing: -0.02em;
+  }
+
+  .ds-body-lg {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  .ds-body {
+    font-size: var(--text-body);
+    line-height: var(--leading-relaxed);
+  }
+
+  .ds-label-nav {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .ds-button-text {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* Scroll reveal — transform only (avoids SSR/hydration invisible flash) */
+  .reveal {
+    opacity: 1;
+    transform: translate3d(0, 18px, 0);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  .reveal-visible {
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  /* Interactive cards: lift + shadow */
+  .ds-surface-lift {
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ds-surface-lift:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-surface-lift:hover {
+      transform: translate3d(0, -2px, 0);
+    }
+  }
+
+  /* Hero load-in */
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .hero-entrance .hero-entrance__eyebrow {
+    animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-entrance .hero-entrance__title {
+    animation: hero-fade-up 0.72s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-entrance .hero-entrance__subtitle {
+    animation: hero-fade-up 0.72s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-entrance .hero-entrance__actions {
+    animation: hero-fade-up 0.72s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-entrance .hero-entrance__media {
+    animation: hero-fade-in 0.85s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Scroll-linked hero depth: slow layer + faster image scale (builds on existing hero fade) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-entrance__media-parallax {
+        animation: hero-ambient-parallax-y linear both;
+        animation-timeline: view();
+        animation-range: entry -12% cover 58%;
+      }
+
+      .hero-entrance__media-inner {
+        animation: hero-inner-scroll-depth linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 58%;
+      }
+
+      .scroll-heading-ambient-hero {
+        animation: scroll-heading-hero-ambient linear both;
+        animation-timeline: view();
+        animation-range: entry -8% cover 48%;
+        transform-origin: 0 45%;
+      }
+
+      .scroll-heading-ambient {
+        animation: scroll-heading-section-ambient linear both;
+        animation-timeline: view();
+        animation-range: entry 0% contain 44%;
+        transform-origin: 0 50%;
+      }
+
+      .scroll-heading-ambient.origin-center {
+        transform-origin: center 50%;
+      }
+
+      .scroll-image-ambient {
+        animation: scroll-image-scale-ambient linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 62%;
+      }
+    }
+  }
+}
+
+@keyframes hero-ambient-parallax-y {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes hero-inner-scroll-depth {
+  0% {
+    transform: scale(0.95) translate3d(0, 2%, 0);
+  }
+  48% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, -1%, 0);
+  }
+}
+
+@keyframes scroll-heading-hero-ambient {
+  0% {
+    transform: scale(0.985);
+  }
+  55% {
+    transform: scale(1.012);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes scroll-heading-section-ambient {
+  0% {
+    transform: scale(0.992);
+  }
+  50% {
+    transform: scale(1.005);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes scroll-image-scale-ambient {
+  0% {
+    transform: scale(0.95);
+  }
+  42% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Reduced motion: disable decorative animations */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-visible {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .ds-surface-lift:hover {
+    transform: none !important;
+    box-shadow: var(--shadow-card) !important;
+  }
+
+  .hero-entrance .hero-entrance__eyebrow,
+  .hero-entrance .hero-entrance__title,
+  .hero-entrance .hero-entrance__subtitle,
+  .hero-entrance .hero-entrance__actions,
+  .hero-entrance .hero-entrance__media,
+  .hero-entrance .hero-entrance__media-inner,
+  .hero-entrance__media-parallax,
+  .scroll-heading-ambient-hero,
+  .scroll-heading-ambient,
+  .scroll-image-ambient {
+    animation: none !important;
+  }
 }
